@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Experiment outputs (large / regenerable). Keep results/ structure, ignore bulk runs.
+results/**/*.jsonl
+results/**/runs/
+*.log
+
+# OS
+.DS_Store
+
+# Local model / secrets (none should ever be committed)
+*.gguf
+.env

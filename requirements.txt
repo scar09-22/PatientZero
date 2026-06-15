@@ -1,0 +1,17 @@
+# Core (required) — pure-Python scientific stack, runs on 8 GB MPS at $0.
+numpy>=1.23
+networkx>=3.0
+scipy>=1.9
+
+# Optional plotting / tables for the decisive-experiment figures.
+# Install with:  pip install -e ".[viz]"
+# matplotlib>=3.6
+# pandas>=1.5
+
+# Optional dev/test:  pip install -e ".[dev]"
+# pytest>=7.0
+
+# Agent backends need NO Python dependency:
+#   - stochastic   : numpy only (theory validation + CI, no model required)
+#   - ollama       : local Ollama daemon (http://localhost:11434), called via stdlib urllib
+#   - claude-cli   : the `claude` CLI on PATH (uses your existing subscription), called via subprocess

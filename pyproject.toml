@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patient-zero"
+version = "0.1.0"
+description = "Topology-dependent epidemic-threshold law for prompt-injection contagion in multi-agent LLM systems, with a $0 agentic simulation harness."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "scar09-22" }]
+keywords = [
+  "llm-security", "multi-agent", "prompt-injection", "epidemic-threshold",
+  "agent-forensics", "contagion", "spectral-radius", "red-team",
+]
+dependencies = [
+  "numpy>=1.23",
+  "networkx>=3.0",
+  "scipy>=1.9",
+]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.6", "pandas>=1.5"]
+dev = ["pytest>=7.0"]
+# Backends are intentionally dependency-light:
+#  - stochastic backend: no extra deps (numpy only)
+#  - ollama backend: talks to local Ollama over HTTP via stdlib urllib (no dep)
+#  - claude-cli backend: shells out to the `claude` CLI (no dep)
+
+[project.scripts]
+agentctl = "patient_zero.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["patient_zero*"]
+
+[tool.setuptools.package-data]
+"patient_zero.demo" = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
